@@ -361,8 +361,7 @@ export const content: SiteContent = {
         ],
       },
     },
-    { id: 'cbse12', school: 'CBSE', program: 'Class XII', note: 'Excellent grades in Mathematics: 95 in Class XII.' },
-    { id: 'cbse10', school: 'CBSE', program: 'Class X', note: 'Excellent grades in Mathematics: 100 in Class X.' },
+    { id: 'cbse', school: 'CBSE', program: 'Class X and XII', note: 'Excellent grades in Mathematics, including a 100.' },
   ],
   skills: [
     { group: 'Languages', items: ['Python', 'C++', 'C', 'Java'] },
@@ -386,28 +385,28 @@ export const content: SiteContent = {
       title: 'Watches',
       kicker: 'Wrist',
       detail:
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        'I collect watches, and I go to events as part of the RedBar community, where people who love watches meet to talk about them.',
     },
     {
       id: 'cars',
       title: 'Cars',
       kicker: 'Machines',
       detail:
-        'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+        'I have loved cars since I was a child, and they still fascinate me.',
     },
     {
       id: 'fragrances',
       title: 'Fragrances',
       kicker: 'Notes',
       detail:
-        'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+        'I collect fragrances and love understanding the notes: what is in a scent and how it changes over time.',
     },
     {
       id: 'travel',
       title: 'Travel',
       kicker: 'Elsewhere',
       detail:
-        'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+        'I travel to find peace, and to see places I have not seen before.',
     },
   ],
   practice: [
