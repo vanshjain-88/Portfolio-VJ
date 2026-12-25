@@ -83,8 +83,10 @@ html[data-look='lab'] .grain {
 }
 
 /* ---------- Chrome ---------- */
-.preloader { position: fixed; inset: 0; z-index: 110; display: grid; place-items: end start; padding: var(--gutter); background: var(--bg); }
-.preloader-mark { font-family: var(--display); font-size: clamp(6rem, 22vw, 16rem); line-height: 0.8; letter-spacing: -0.05em; color: var(--accent); }
+.preloader { position: fixed; inset: 0; z-index: 110; background: var(--bg); }
+.pl-letters { position: fixed; inset: 0; z-index: 111; pointer-events: none; }
+.pl-letter { position: fixed; left: 0; top: 0; margin: 0; visibility: hidden; font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: 0.8; letter-spacing: -0.045em; white-space: nowrap; }
+.pl-letter:last-child { color: var(--accent); }
 
 .site-header {
   position: fixed; inset: 0 0 auto 0; z-index: 90;

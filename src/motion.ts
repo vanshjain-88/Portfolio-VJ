@@ -132,6 +132,7 @@ export function playMotion() {
 
       if (reduceMotion) {
         preloader?.remove()
+        document.querySelector('.pl-letters')?.remove()
         document.body.classList.remove('is-loading')
         setupMenu()
         return
@@ -147,34 +148,75 @@ export function playMotion() {
 
       setupMenu(lenis)
 
-      const split = SplitText.create('.hero-name span', {
-        type: 'chars',
-        mask: 'chars',
-      })
-      // The mask clips overflow; give descenders (the J of JAIN) room, and drop the masks when the intro ends.
+      const split = SplitText.create('.hero-name span', { type: 'chars', mask: 'chars' })
+      // The mask clips overflow; give descenders (the J of JAIN) room.
       gsap.set(split.masks, { paddingBottom: '0.3em', marginBottom: '-0.3em' })
 
-      gsap.set('.hero-name', { autoAlpha: 0 })
-      gsap.set('.hero-meta', { autoAlpha: 1, y: 16 })
+      const letterEls = gsap.utils.toArray<HTMLElement>('.pl-letter')
+      const firstLen = (document.querySelector('.hero-name .first')?.textContent ?? '').trim().length
+      const vChar = split.chars[0] as HTMLElement
+      const jChar = split.chars[firstLen] as HTMLElement
+      const otherChars = split.chars.filter((c) => c !== vChar && c !== jChar)
 
-      const intro = gsap.timeline({
-        defaults: { ease: 'power4.out' },
-        onComplete: () => {
-          document.body.classList.remove('is-loading')
-          preloader?.remove()
-          split.revert()
-          gsap.set('.hero-name, .hero-meta', { autoAlpha: 1, y: 0 })
-          ScrollTrigger.refresh()
-        },
-      })
+      const hideForIntro = ['.hero-label', '.hero-meta', '.brand', '.menu-btn']
+      gsap.set(hideForIntro, { autoAlpha: 0 })
+      let intro: gsap.core.Timeline | null = null
+      let finished = false
 
-      intro
-        .from('.preloader-mark', { y: 80, autoAlpha: 0, duration: 0.7 })
-        .to('.preloader-mark', { y: -40, autoAlpha: 0, duration: 0.55, delay: 0.35 })
-        .to('.preloader', { yPercent: -100, duration: 0.9, ease: 'power4.inOut' }, '-=0.2')
-        .set('.hero-name', { autoAlpha: 1 })
-        .from(split.chars, { yPercent: 120, duration: 1.05, stagger: 0.035 }, '-=0.55')
-        .to('.hero-meta', { y: 0, duration: 0.6 }, '-=0.45')
+      const finish = () => {
+        if (finished) return
+        finished = true
+        document.body.classList.remove('is-loading')
+        preloader?.remove()
+        document.querySelector('.pl-letters')?.remove()
+        split.revert()
+        gsap.set(hideForIntro, { autoAlpha: 1, y: 0 })
+        ScrollTrigger.refresh()
+      }
+
+      // V and J meet in the middle, then fly to the first letters of VANSH and JAIN; the rest of the name rises in.
+      const startIntro = () => {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+        window.scrollTo(0, 0)
+        const heroName = document.querySelector<HTMLElement>('.hero-name')
+        if (!heroName || !vChar || !jChar || letterEls.length < 2) return finish()
+
+        // Measure before any transforms are applied.
+        const vr = vChar.getBoundingClientRect()
+        const jr = jChar.getBoundingClientRect()
+        const fontSize = getComputedStyle(heroName).fontSize
+        const [lv, lj] = letterEls
+        gsap.set(lv, { left: vr.left, top: vr.top, width: vr.width, height: vr.height, fontSize, autoAlpha: 0 })
+        gsap.set(lj, { left: jr.left, top: jr.top, width: jr.width, height: jr.height, fontSize, autoAlpha: 0 })
+        gsap.set(split.chars, { yPercent: 120 })
+
+        const cx = window.innerWidth / 2
+        const cy = window.innerHeight / 2
+        const total = vr.width + jr.width
+        const vx = cx - total / 2 - vr.left
+        const jx = cx - total / 2 + vr.width - jr.left
+        const vy = cy - vr.height / 2 - vr.top
+        const jy = cy - jr.height / 2 - jr.top
+        gsap.set(lv, { x: vx, y: vy + 90 })
+        gsap.set(lj, { x: jx, y: jy + 90 })
+
+        intro = gsap.timeline({ defaults: { ease: 'power4.out' }, onComplete: finish })
+        intro
+          .to(letterEls, { autoAlpha: 1, y: (i) => (i ? jy : vy), duration: 0.9, stagger: 0.12 })
+          .to(letterEls, { x: 0, y: 0, duration: 1.25, ease: 'power4.inOut' }, '+=0.45')
+          .to('.preloader', { autoAlpha: 0, duration: 0.9, ease: 'power2.inOut' }, '<0.15')
+          .add(() => {
+            gsap.set([vChar, jChar], { yPercent: 0 })
+            gsap.set(letterEls, { autoAlpha: 0 })
+          })
+          .to(otherChars, { yPercent: 0, duration: 1.05, stagger: 0.045 }, '>-0.05')
+          .fromTo('.brand', { autoAlpha: 0, y: -14 }, { autoAlpha: 1, y: 0, duration: 0.8 }, '<0.25')
+          .to('.hero-label, .menu-btn', { autoAlpha: 1, duration: 0.7 }, '<0.2')
+          .fromTo('.hero-meta', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7 }, '<0.2')
+      }
+
+      const failsafe = window.setTimeout(finish, 9000)
+      document.fonts.ready.then(startIntro, finish)
 
       gsap.to('.progress', {
         scaleX: 1,
@@ -310,6 +352,8 @@ export function playMotion() {
       })
 
       return () => {
+        window.clearTimeout(failsafe)
+        intro?.kill()
         split.revert()
         headingSplits.forEach((sp) => sp.revert())
         activeLenis = null

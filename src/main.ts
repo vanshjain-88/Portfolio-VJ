@@ -45,7 +45,8 @@ const heading = (num: string, title: string, lead: string) => `
   </header>`
 
 app.innerHTML = `
-  <div class="preloader" aria-hidden="true"><p class="preloader-mark">VJ</p></div>
+  <div class="preloader" aria-hidden="true"></div>
+  <div class="pl-letters" aria-hidden="true"><span class="pl-letter">V</span><span class="pl-letter">J</span></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"></div>
   <header class="site-header">
