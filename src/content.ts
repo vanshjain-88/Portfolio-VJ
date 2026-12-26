@@ -2,14 +2,12 @@ import type { SiteContent } from './types'
 
 export const content: SiteContent = {
   name: 'Vansh Jain',
-  role: 'ML Engineer, Biosciences',
+  role: 'ML Engineer X Biosciences',
   location: 'Gurgaon',
   email: 'vanshjain2411@gmail.com',
   github: 'https://github.com/vanshjain-88',
   linkedin: 'https://www.linkedin.com/in/vansh-jain-759ab8303/',
   resume: './media/Vansh_Jain_Resume.pdf',
-  about:
-    'Final-year Computer Science and Biosciences undergraduate at IIIT Delhi, working across NLP, recommender systems, clinical forecasting and computational biology.',
   manifesto: [
     'I research and build',
     'intelligent systems,',
@@ -18,6 +16,16 @@ export const content: SiteContent = {
     'to models that find',
     'patterns in biology',
     'and medicine.',
+  ],
+  topics: [
+    'Transformers',
+    'Healthcare AI',
+    'Knowledge Graphs',
+    'Recommender Systems',
+    'Large Language Models',
+    'Computational Biology',
+    'Multi-Agent Systems',
+    'Clinical Forecasting',
   ],
   stats: [
     { value: '10.8M', label: 'knowledge-graph triples in the recommender' },
@@ -28,7 +36,7 @@ export const content: SiteContent = {
   work: [
     {
       id: 'kg-rag',
-      title: 'Knowledge graph recommender',
+      title: 'KG-RAG Recommender',
       year: '2026',
       summary:
         'Explainable recommendations over Amazon Electronics, with 53K+ entities and 10.8M graph triples.',
@@ -72,7 +80,7 @@ export const content: SiteContent = {
     },
     {
       id: 'sepsis',
-      title: 'Sepsis organ forecast',
+      title: 'Sepsis Digital Twin',
       year: '2026',
       summary:
         'Hour-by-hour forecasts of six SOFA organ scores on MIMIC-IV, with a public replay lab that uses simulated cases.',
@@ -113,50 +121,8 @@ export const content: SiteContent = {
       },
     },
     {
-      id: 'claim-check',
-      title: 'Claim check-worthiness',
-      year: '2026',
-      summary:
-        'A hybrid NLP ensemble that flags check-worthy social claims and predicts six rationality labels.',
-      detail:
-        'BERT, SVM, and Naive Bayes, combined by weighted probabilities after synonym replacement, back-translation, and case transforms. Training grew from 4,144 to 16,422 samples. Accuracy 80.74%, macro F1 0.7918.',
-      tags: ['Python', 'PyTorch', 'BERT', 'SVM'],
-      links: [
-        {
-          label: 'GitHub',
-          href: 'https://github.com/vanshjain-88/Mate_CheckMate',
-        },
-      ],
-      study: {
-        overview:
-          'Given a claim from social media, decide whether it is worth fact-checking and predict six rationality labels that explain why.',
-        metrics: [
-          { value: '80.74%', label: 'accuracy' },
-          { value: '0.7918', label: 'macro F1' },
-          { value: '16,422', label: 'training samples after augmentation' },
-        ],
-        sections: [
-          {
-            heading: 'Approach',
-            points: [
-              'A hybrid ensemble of BERT, an SVM and Naive Bayes, combined by weighted probabilities.',
-              'Six rationality labels predicted alongside the check-worthiness decision.',
-            ],
-          },
-          {
-            heading: 'Data',
-            body: 'Training grew from 4,144 to 16,422 samples using synonym replacement, back-translation and case transforms.',
-          },
-          {
-            heading: 'Result',
-            body: 'Accuracy of 80.74% and macro F1 of 0.7918.',
-          },
-        ],
-      },
-    },
-    {
       id: 'hindi-gpt',
-      title: 'Hindi GPT from scratch',
+      title: 'Hindi GPT',
       year: '2026',
       summary:
         'A 19.7M-parameter decoder-only GPT trained on Hindi, with a custom BPE tokenizer.',
@@ -199,8 +165,50 @@ export const content: SiteContent = {
       },
     },
     {
+      id: 'claim-check',
+      title: 'Mate CheckMate',
+      year: '2026',
+      summary:
+        'A hybrid NLP ensemble that flags check-worthy social claims and predicts six rationality labels.',
+      detail:
+        'BERT, SVM, and Naive Bayes, combined by weighted probabilities after synonym replacement, back-translation, and case transforms. Training grew from 4,144 to 16,422 samples. Accuracy 80.74%, macro F1 0.7918.',
+      tags: ['Python', 'PyTorch', 'BERT', 'SVM'],
+      links: [
+        {
+          label: 'GitHub',
+          href: 'https://github.com/vanshjain-88/Mate_CheckMate',
+        },
+      ],
+      study: {
+        overview:
+          'Given a claim from social media, decide whether it is worth fact-checking and predict six rationality labels that explain why.',
+        metrics: [
+          { value: '80.74%', label: 'accuracy' },
+          { value: '0.7918', label: 'macro F1' },
+          { value: '16,422', label: 'training samples after augmentation' },
+        ],
+        sections: [
+          {
+            heading: 'Approach',
+            points: [
+              'A hybrid ensemble of BERT, an SVM and Naive Bayes, combined by weighted probabilities.',
+              'Six rationality labels predicted alongside the check-worthiness decision.',
+            ],
+          },
+          {
+            heading: 'Data',
+            body: 'Training grew from 4,144 to 16,422 samples using synonym replacement, back-translation and case transforms.',
+          },
+          {
+            heading: 'Result',
+            body: 'Accuracy of 80.74% and macro F1 of 0.7918.',
+          },
+        ],
+      },
+    },
+    {
       id: 'metro',
-      title: 'Delhi Metro voice assistant',
+      title: 'Delhi Metro Voice Assistant',
       year: '2025',
       summary:
         'Hands-free Delhi Metro navigation with Whisper speech recognition and OpenTripPlanner routes.',
@@ -329,8 +337,9 @@ export const content: SiteContent = {
     {
       id: 'kiwimesh',
       org: 'Kiwimesh Technologies',
+      href: 'https://kiwimesh.com/',
       role: 'Intern',
-      period: 'May 2025 – June 2025 · 2 months',
+      period: 'May 2025 – June 2025',
       points: [
         'Built the Delhi Metro voice assistant: Whisper speech recognition, station matching that holds up in noisy audio, and OpenTripPlanner routes read back as speech.',
         'Above 95% speech-to-text accuracy, with multi-line route queries about 40% faster.',
@@ -361,7 +370,7 @@ export const content: SiteContent = {
         ],
       },
     },
-    { id: 'cbse', school: 'CBSE', program: 'Class X and XII', note: 'Excellent grades in Mathematics, including a 100.' },
+    { id: 'cbse', school: 'CBSE', program: 'Class X and XII', note: 'Excellent Grades | Topped Mathematics with a perfect score of 100' },
   ],
   skills: [
     { group: 'Languages', items: ['Python', 'C++', 'C', 'Java'] },
@@ -378,6 +387,7 @@ export const content: SiteContent = {
       ],
     },
     { group: 'Tools', items: ['Langfuse', 'vLLM', 'Git'] },
+    { group: 'Agents', items: ['Claude Code', 'Codex', 'Cursor', 'Grok Bot'] },
   ],
   beyond: [
     {
@@ -408,12 +418,5 @@ export const content: SiteContent = {
       detail:
         'I travel to find peace, and to see places I have not seen before.',
     },
-  ],
-  practice: [
-    {
-      title: 'Problem solving',
-      detail: '300+ algorithmic problems on LeetCode and GeeksforGeeks.',
-    },
-    { title: 'Mental math', detail: 'Zetamac average of 60+.' },
   ],
 }

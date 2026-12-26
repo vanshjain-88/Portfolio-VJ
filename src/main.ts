@@ -96,9 +96,15 @@ app.innerHTML = `
         <h2 class="manifesto" aria-label="${content.manifesto.join(' ')}">
           ${content.manifesto.map((l) => `<span aria-hidden="true">${l}</span>`).join('')}
         </h2>
-        <p class="about-text">${content.about}</p>
       </div>
     </section>
+
+    <div class="topics">
+      <p class="sr-only">Topics I work in: ${content.topics.join(', ')}.</p>
+      <div class="topics-track" aria-hidden="true">
+        ${[...content.topics, ...content.topics].map((t) => `<span>${t}</span>`).join('')}
+      </div>
+    </div>
 
     <section class="stats" aria-label="Selected numbers">
       ${content.stats.map((s) => `<div><strong>${s.value}</strong><span>${s.label}</span></div>`).join('')}
@@ -120,7 +126,7 @@ app.innerHTML = `
         .map(
           (job) => `
         <article class="row-card" id="${job.id}">
-          <div><h3>${job.org}</h3><p class="label">${job.period}</p></div>
+          <div><h3>${job.href ? `<a href="${job.href}" target="_blank" rel="noreferrer">${job.org}</a>` : job.org}</h3><p class="label">${job.period}</p></div>
           <div class="exp-body">
             <div>
               <p class="lead">${job.role}</p>
@@ -179,15 +185,12 @@ app.innerHTML = `
           )
           .join('')}
       </div>
-      <ul class="practice">
-        ${content.practice.map((p) => `<li><strong>${p.title}</strong><span>${p.detail}</span></li>`).join('')}
-      </ul>
     </section>
 
     <section class="section contact-block" id="contact">
       <p class="label"><span>08</span><span>/ 08</span></p>
       <h2 class="giant">WRITE<br />TO ME</h2>
-      <p class="section-lead">If you want to talk about a model, a dataset, or an internship.</p>
+      <p class="section-lead">Always up for an interesting conversation.</p>
       <p><a class="mail" href="mailto:${content.email}" data-copy="${content.email}" aria-live="polite">${content.email}</a></p>
       <div class="links">
         <a href="${content.github}" target="_blank" rel="noreferrer">GitHub ↗</a>

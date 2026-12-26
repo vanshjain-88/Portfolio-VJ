@@ -251,6 +251,11 @@ export function playMotion() {
 
       gsap.from('.about-art', { y: 40, autoAlpha: 0, duration: 1, scrollTrigger: { trigger: '.about', start: 'top 75%' } })
 
+      const topicsTrack = document.querySelector<HTMLElement>('.topics-track')
+      if (topicsTrack) {
+        gsap.to(topicsTrack, { xPercent: -50, duration: 24, ease: 'none', repeat: -1 })
+      }
+
       gsap.from('.stats div', {
         y: 40,
         autoAlpha: 0,
@@ -259,7 +264,7 @@ export function playMotion() {
         scrollTrigger: { trigger: '.stats', start: 'top 80%' },
       })
 
-      gsap.utils.toArray<HTMLElement>('.section-head .label, .section-lead, .work-item, .row-card, .skills > div, .beyond-card, .practice li').forEach((el) => {
+      gsap.utils.toArray<HTMLElement>('.section-head .label, .section-lead, .work-item, .row-card, .skills > div, .beyond-card').forEach((el) => {
         gsap.from(el, {
           y: 50,
           autoAlpha: 0,

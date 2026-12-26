@@ -34,6 +34,7 @@ export type Experience = {
   period: string
   points: string[]
   link?: Link
+  href?: string
 }
 
 export type Education = {
@@ -58,8 +59,8 @@ export type SiteContent = {
   github: string
   linkedin: string
   resume: string
-  about: string
   manifesto: string[]
+  topics: string[]
   stats: { value: string; label: string }[]
   work: WorkItem[]
   research: WorkItem[]
@@ -67,5 +68,4 @@ export type SiteContent = {
   education: Education[]
   skills: { group: string; items: string[] }[]
   beyond: { id: string; title: string; kicker: string; detail: string }[]
-  practice: { title: string; detail: string }[]
 }
